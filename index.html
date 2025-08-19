@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ゲーム計算ツール</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>ゲーム計算ツール（サンプル）</h1>
+  </header>
+
+  <main class="container">
+    <!-- 入力カード -->
+    <section class="card" aria-labelledby="input-title">
+      <h2 id="input-title" class="card-title">入力</h2>
+
+      <div class="grid">
+        <div class="field">
+          <label for="level">レベル</label>
+          <input id="level" type="number" inputmode="numeric" value="50" min="1" max="200" />
+          <small class="hint">1〜200</small>
+        </div>
+
+        <div class="field">
+          <label for="atk">攻撃（基礎値）</label>
+          <input id="atk" type="number" inputmode="numeric" value="1200" min="0" />
+          <small class="hint">0以上の整数</small>
+        </div>
+
+        <div class="field">
+          <label for="mult">スキル倍率(%)</label>
+          <input id="mult" type="number" inputmode="decimal" step="0.1" value="180" min="0" />
+          <small class="hint">例：180% → 180</small>
+        </div>
+
+        <div class="field">
+          <label for="buff">バフ合計(%)</label>
+          <input id="buff" type="number" inputmode="decimal" step="0.1" value="25" min="0" />
+          <small class="hint">例：25% → 25</small>
+        </div>
+
+        <div class="field">
+          <label for="round">丸め方法</label>
+          <select id="round">
+            <option value="round">四捨五入</option>
+            <option value="floor">切り捨て</option>
+            <option value="ceil">切り上げ</option>
+            <option value="none">丸めなし</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="share" type="button">共有リンクをコピー</button>
+        <button id="reset" type="button" class="ghost">リセット</button>
+      </div>
+    </section>
+
+    <!-- 結果カード -->
+    <section class="card" aria-labelledby="result-title">
+      <h2 id="result-title" class="card-title">結果</h2>
+      <p class="result" aria-live="polite">推定ダメージ：<span id="damage">—</span></p>
+      <p id="breakdown" class="muted" aria-live="polite"></p>
+    </section>
+
+    <!-- 説明カード -->
+    <section class="card">
+      <h2 class="card-title">このサンプル式</h2>
+      <code class="codeblock">damage = round( atk × (1 + buff%) × (mult% / 100) × level係数 )</code>
+      <p class="muted">
+        ※実際のゲーム式に置き換えてください（丸め順・上限/下限・乱数レンジ・補正順など）。
+      </p>
+    </section>
+  </main>
+
+  <noscript>このツールを使うには、ブラウザでJavaScriptを有効にしてください。</noscript>
+  <script src="main.js" defer></script>
+</body>
+</html>
